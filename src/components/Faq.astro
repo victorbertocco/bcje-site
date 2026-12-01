@@ -11,18 +11,20 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<div class="divide-y divide-bcje-mist rounded-2xl border border-bcje-mist bg-white">
+<div class="cartao divide-y divide-c-line">
   {
     items.map((item) => (
-      <details class="group px-6 py-5">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-bcje-ink marker:content-none">
+      <details class="group px-6 py-5 md:px-8">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg text-[17px] font-bold text-c-text marker:content-none [&::-webkit-details-marker]:hidden">
           {item.question}
-          <span class="shrink-0 text-bcje-accent transition-transform group-open:rotate-45">+</span>
+          <span
+            class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-c-line text-lg text-c-green transition-transform group-open:rotate-45"
+            aria-hidden="true"
+          >
+            +
+          </span>
         </summary>
-        <p
-          class="mt-3 text-sm leading-relaxed text-bcje-graphite"
-          set:html={item.answer}
-        />
+        <p class="mt-4 text-[15px] leading-[1.7] text-c-muted" set:html={item.answer} />
       </details>
     ))
   }

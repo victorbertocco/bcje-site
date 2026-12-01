@@ -1,25 +1,35 @@
 ---
 interface Props {
   href: string;
-  variant?: 'primary' | 'secondary';
+  variant?: 'primary' | 'secondary' | 'light';
   external?: boolean;
 }
 
 const { href, variant = 'primary', external = false } = Astro.props;
 
-const base =
-  'inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition-colors';
 const variants = {
-  primary: 'bg-bcje-accent text-white hover:bg-bcje-accent-dark',
-  secondary: 'border border-bcje-accent text-bcje-accent hover:bg-bcje-accent hover:text-white',
+  primary:
+    'h-[54px] justify-center rounded-full bg-c-btn px-8 text-base font-bold text-white hover:bg-c-btn-hover',
+  light:
+    'h-[54px] justify-center rounded-full bg-c-text px-8 text-base font-bold text-c-bg hover:bg-white',
+  // Link com sublinhado e seta (ex.: "Saiba mais")
+  secondary:
+    'gap-2 px-1 py-3 text-base font-bold text-c-text underline decoration-c-line decoration-1 underline-offset-[6px] hover:text-c-green-hover hover:decoration-c-green-hover',
 };
 ---
 
 <a
   href={href}
-  class={`${base} ${variants[variant]}`}
+  class={`inline-flex items-center transition-colors ${variants[variant]}`}
   target={external ? '_blank' : undefined}
   rel={external ? 'noopener noreferrer' : undefined}
 >
   <slot />
+  {
+    variant !== 'primary' && (
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" class="h-4 w-4" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8h10M9 4l4 4-4 4" />
+      </svg>
+    )
+  }
 </a>

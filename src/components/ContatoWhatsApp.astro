@@ -1,4 +1,8 @@
 ---
+/*
+ * CTA de contato. A última palavra do título vai em itálico (padrão da
+ * proposta C: "Fale com o <em>escritório</em>").
+ */
 interface Props {
   heading?: string;
   description?: string;
@@ -8,17 +12,29 @@ const {
   heading = 'Fale com o escritório',
   description = 'Atendimento inicial por WhatsApp, de segunda a sexta, em horário comercial.',
 } = Astro.props;
+
+const palavras = heading.split(' ');
+const ultima = palavras.pop();
+const inicio = palavras.join(' ');
 ---
 
-<section class="rounded-3xl bg-bcje-accent px-8 py-12 text-center text-white">
-  <h2 class="text-2xl font-bold">{heading}</h2>
-  <p class="mx-auto mt-3 max-w-xl text-sm text-white/85">{description}</p>
+<section
+  class="flex flex-col gap-8 rounded-[28px] border border-c-line p-8 md:flex-row md:items-center md:justify-between md:rounded-[36px] md:p-14"
+  style="background: radial-gradient(120% 150% at 100% 100%, rgba(11,122,79,.30), #151617 58%);"
+>
+  <div class="max-w-xl">
+    <h2 class="titulo text-4xl md:text-5xl">{inicio} <em>{ultima}</em></h2>
+    <p class="mt-5 text-[15px] leading-relaxed text-c-muted md:text-base">{description}</p>
+  </div>
   <a
     href="https://wa.me/5511976547272"
     target="_blank"
     rel="noopener noreferrer"
-    class="mt-6 inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-bcje-accent transition-colors hover:bg-bcje-fog"
+    class="inline-flex h-[54px] shrink-0 items-center justify-center gap-2 self-start rounded-full bg-c-text px-8 text-base font-bold text-c-bg transition-colors hover:bg-white md:self-auto"
   >
     Conversar no WhatsApp
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" class="h-4 w-4" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M3 8h10M9 4l4 4-4 4" />
+    </svg>
   </a>
 </section>
