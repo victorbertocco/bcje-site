@@ -29,11 +29,9 @@ const formatDate = (d: Date) =>
   description="Artigos e análises jurídicas da Bertocco Consultoria Jurídica Estratégica (BCJE): tributário, empresarial, digital, imobiliário, família, penal e compliance."
 >
   <section class="mx-auto max-w-3xl px-6 py-16 text-center sm:py-20">
-    <p class="text-sm font-semibold uppercase tracking-widest text-bcje-accent">
-      Bertocco Consultoria Jurídica Estratégica
-    </p>
-    <h1 class="mt-2 text-3xl font-bold text-bcje-ink sm:text-4xl">Blog</h1>
-    <p class="mt-6 text-lg leading-relaxed text-bcje-graphite">
+    <p class="eyebrow">Bertocco Consultoria Jurídica Estratégica</p>
+    <h1 class="titulo mt-6 text-4xl md:text-6xl">Blog</h1>
+    <p class="mt-6 text-lg leading-relaxed text-c-muted">
       Análises e conteúdo informativo sobre direito tributário, empresarial, digital e demais
       áreas de atuação.
     </p>
@@ -42,13 +40,13 @@ const formatDate = (d: Date) =>
   <section class="mx-auto max-w-5xl px-6 pb-20">
     {
       posts.length === 0 ? (
-        <p class="text-center text-bcje-graphite">Em breve, novos artigos.</p>
+        <p class="text-center text-c-muted">Em breve, novos artigos.</p>
       ) : (
         <div class="grid gap-6 sm:grid-cols-2">
           {posts.map((post) => (
             <a
               href={`${base}blog/${post.id}/`}
-              class="group block overflow-hidden rounded-2xl border border-bcje-mist bg-white transition-colors hover:border-bcje-accent"
+              class="cartao group block overflow-hidden transition-colors hover:border-c-green/60"
             >
               {blogImages[post.id] && (
                 <Image
@@ -56,18 +54,18 @@ const formatDate = (d: Date) =>
                   alt=""
                   width={640}
                   height={360}
-                  class="h-44 w-full object-cover"
+                  class="h-44 w-full object-cover [filter:brightness(.8)]"
                 />
               )}
-              <div class="p-6">
-                <p class="text-xs font-semibold uppercase tracking-widest text-bcje-accent">
+              <div class="p-7">
+                <p class="rotulo">
                   {areaLabels[post.data.area]}
                 </p>
-                <h2 class="mt-2 text-lg font-bold text-bcje-ink">{post.data.title}</h2>
-                <p class="mt-2 text-sm leading-relaxed text-bcje-graphite">
+                <h2 class="titulo mt-2 text-[22px]">{post.data.title}</h2>
+                <p class="mt-2 text-sm leading-relaxed text-c-muted">
                   {post.data.description}
                 </p>
-                <p class="mt-4 text-xs text-bcje-steel">{formatDate(post.data.publishDate)}</p>
+                <p class="mt-5 text-xs text-c-label">{formatDate(post.data.publishDate)}</p>
               </div>
             </a>
           ))}

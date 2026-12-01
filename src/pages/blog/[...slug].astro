@@ -36,11 +36,11 @@ const formatDate = (d: Date) =>
 
 <BaseLayout title={post.data.title} description={post.data.description}>
   <article class="mx-auto max-w-3xl px-6 py-16 sm:py-20">
-    <p class="text-sm font-semibold uppercase tracking-widest text-bcje-accent">
+    <p class="rotulo">
       {areaLabels[post.data.area]}
     </p>
-    <h1 class="mt-2 text-3xl font-bold text-bcje-ink sm:text-4xl">{post.data.title}</h1>
-    <p class="mt-4 text-sm text-bcje-steel">
+    <h1 class="titulo mt-6 text-4xl md:text-6xl">{post.data.title}</h1>
+    <p class="mt-4 text-sm text-c-label">
       {formatDate(post.data.publishDate)} · {post.data.autor}
     </p>
     {blogImages[post.id] && (
@@ -49,10 +49,10 @@ const formatDate = (d: Date) =>
         alt=""
         width={1200}
         height={675}
-        class="mt-8 h-auto w-full rounded-2xl object-cover"
+        class="mt-8 h-auto w-full rounded-[28px] border border-c-line object-cover [filter:brightness(.85)]"
       />
     )}
-    <div class="prose prose-neutral mt-10 max-w-none prose-headings:text-bcje-ink prose-a:text-bcje-accent prose-strong:text-bcje-ink">
+    <div class="prose prose-invert mt-10 max-w-none prose-headings:font-normal prose-headings:text-c-text prose-p:text-c-muted prose-li:text-c-muted prose-a:text-c-green prose-a:underline-offset-4 hover:prose-a:text-c-green-hover prose-strong:text-c-text prose-blockquote:border-c-line prose-blockquote:text-c-muted prose-hr:border-c-line prose-th:text-c-text prose-td:text-c-muted prose-thead:border-c-line prose-tr:border-c-line prose-li:marker:text-c-label">
       <Content />
     </div>
   </article>

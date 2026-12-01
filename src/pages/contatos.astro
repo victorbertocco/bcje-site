@@ -40,11 +40,9 @@ const contatos = [
   description="Entre em contato com a Bertocco Consultoria Jurídica Estratégica (BCJE): endereço, telefone, e-mail e WhatsApp para atendimento inicial."
 >
   <section class="mx-auto max-w-3xl px-6 py-16 text-center sm:py-20">
-    <p class="text-sm font-semibold uppercase tracking-widest text-bcje-accent">
-      Bertocco Consultoria Jurídica Estratégica
-    </p>
-    <h1 class="mt-2 text-3xl font-bold text-bcje-ink sm:text-4xl">Contatos</h1>
-    <p class="mt-6 text-lg leading-relaxed text-bcje-graphite">
+    <p class="eyebrow">Bertocco Consultoria Jurídica Estratégica</p>
+    <h1 class="titulo mt-6 text-4xl md:text-6xl">Contatos</h1>
+    <p class="mt-6 text-lg leading-relaxed text-c-muted">
       Ficaremos felizes em poder te ajudar.
     </p>
   </section>
@@ -53,19 +51,19 @@ const contatos = [
     <div class="grid gap-6 sm:grid-cols-3">
       {
         contatos.map((item) => (
-          <div class="rounded-2xl border border-bcje-mist bg-white p-6 text-center">
-            <h2 class="text-lg font-bold text-bcje-ink">{item.title}</h2>
-            <div class="mt-3 space-y-1 text-sm leading-relaxed text-bcje-graphite">
+          <div class="cartao p-6 text-center">
+            <h2 class="titulo text-[22px]">{item.title}</h2>
+            <div class="mt-3 space-y-1 text-sm leading-relaxed text-c-muted">
               {item.lines.map((line, i) =>
                 item.hrefs ? (
                   <p>
-                    <a href={item.hrefs[i]} class="hover:text-bcje-accent">
+                    <a href={item.hrefs[i]} class="hover:text-c-green-hover">
                       {line}
                     </a>
                   </p>
                 ) : item.href ? (
                   <p>
-                    <a href={item.href} class="hover:text-bcje-accent">
+                    <a href={item.href} class="hover:text-c-green-hover">
                       {line}
                     </a>
                   </p>
@@ -81,9 +79,9 @@ const contatos = [
   </section>
 
   <section class="mx-auto max-w-2xl px-6 pb-20">
-    <div class="rounded-3xl border border-bcje-mist bg-white p-8 sm:p-10">
-      <h2 class="text-xl font-bold text-bcje-ink">Envie uma mensagem</h2>
-      <p class="mt-2 text-sm text-bcje-graphite">
+    <div class="cartao p-8 sm:p-10">
+      <h2 class="titulo text-2xl">Envie uma mensagem</h2>
+      <p class="mt-2 text-sm text-c-muted">
         Preencha os campos abaixo e retornaremos por e-mail ou telefone.
       </p>
       <div class="relative mt-6">

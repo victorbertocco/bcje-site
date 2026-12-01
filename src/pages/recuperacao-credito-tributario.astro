@@ -130,17 +130,15 @@ const faqItems = [
   description="Consultoria especializada em recuperação de créditos tributários e gestão de passivo fiscal para empresas de todos os portes, conduzida por advogados especialistas em Direito Tributário."
 >
   <section class="mx-auto max-w-3xl px-6 py-16 text-center sm:py-20">
-    <p class="text-sm font-semibold uppercase tracking-widest text-bcje-accent">
-      Bertocco Consultoria Jurídica Estratégica
-    </p>
-    <h1 class="mt-2 text-3xl font-bold text-bcje-ink sm:text-4xl">
+    <p class="eyebrow">Bertocco Consultoria Jurídica Estratégica</p>
+    <h1 class="titulo mt-6 text-4xl md:text-6xl">
       Recuperação de créditos tributários para empresas
     </h1>
-    <p class="mt-6 text-lg leading-relaxed text-bcje-graphite">
+    <p class="mt-6 text-lg leading-relaxed text-c-muted">
       Consultoria especializada em recuperação de créditos tributários e gestão de passivo fiscal para
       empresas de todos os portes, conduzida por advogados especialistas em Direito Tributário.
     </p>
-    <ul class="mx-auto mt-6 max-w-xl space-y-2 text-left text-sm text-bcje-graphite">
+    <ul class="mx-auto mt-6 max-w-xl space-y-2 text-left text-sm text-c-muted">
       <li>Mais de uma década de experiência em Direito Tributário e Empresarial.</li>
       <li>Atendimento em todo o Brasil.</li>
     </ul>
@@ -150,10 +148,10 @@ const faqItems = [
   </section>
 
   <section class="mx-auto max-w-3xl px-6 pb-16 text-center">
-    <h2 class="text-2xl font-bold text-bcje-ink sm:text-3xl">
+    <h2 class="titulo text-3xl md:text-4xl">
       Sua empresa pode estar pagando mais impostos do que deveria.
     </h2>
-    <p class="mt-6 text-lg leading-relaxed text-bcje-graphite">
+    <p class="mt-6 text-lg leading-relaxed text-c-muted">
       Muitas empresas acumulam débitos fiscais e deixam de recuperar tributos pagos indevidamente. Com
       uma análise detalhada, podemos ajudar a reduzir a carga tributária, renegociar passivos fiscais e
       aproveitar oportunidades de compensação tributária.
@@ -161,7 +159,7 @@ const faqItems = [
   </section>
 
   <section class="mx-auto max-w-6xl px-6 pb-8 text-center">
-    <p class="text-sm font-semibold uppercase tracking-widest text-bcje-accent">
+    <p class="rotulo">
       Aqui estão alguns de nossos serviços
     </p>
   </section>
@@ -170,12 +168,12 @@ const faqItems = [
     <div class="grid gap-8 sm:grid-cols-2">
       {
         servicos.map((servico) => (
-          <div class="rounded-2xl border border-bcje-mist bg-white p-6">
-            <h3 class="text-lg font-bold text-bcje-ink">{servico.title}</h3>
-            <ul class="mt-4 space-y-2 text-sm leading-relaxed text-bcje-graphite">
+          <div class="cartao p-6">
+            <h3 class="titulo text-[22px]">{servico.title}</h3>
+            <ul class="mt-4 space-y-2 text-sm leading-relaxed text-c-muted">
               {servico.items.map((item) => (
                 <li class="flex gap-2">
-                  <span class="text-bcje-accent">·</span>
+                  <span class="text-c-green">·</span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -187,8 +185,8 @@ const faqItems = [
   </section>
 
   <section class="mx-auto max-w-6xl px-6 pb-8 text-center">
-    <p class="text-sm font-semibold uppercase tracking-widest text-bcje-accent">Vantagens</p>
-    <h2 class="mt-2 text-3xl font-bold text-bcje-ink">
+    <p class="rotulo">Vantagens</p>
+    <h2 class="titulo mt-3 text-3xl md:text-5xl">
       E por que contratar um escritório de advocacia especializada?
     </h2>
   </section>
@@ -200,8 +198,8 @@ const faqItems = [
   </section>
 
   <section class="mx-auto max-w-3xl px-6 pb-20">
-    <p class="text-center text-sm font-semibold uppercase tracking-widest text-bcje-accent">FAQ</p>
-    <h2 class="mt-2 text-center text-3xl font-bold text-bcje-ink">Perguntas Frequentes</h2>
+    <p class="text-center rotulo">FAQ</p>
+    <h2 class="titulo mt-3 text-center text-3xl md:text-5xl">Perguntas Frequentes</h2>
     <div class="mt-10">
       <Faq items={faqItems} />
     </div>
