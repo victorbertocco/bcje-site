@@ -1,4 +1,9 @@
 ---
+interface Props {
+  current?: string;
+}
+
+const { current = '' } = Astro.props;
 const base = import.meta.env.BASE_URL;
 
 const navItems = [
@@ -7,23 +12,37 @@ const navItems = [
   { href: `${base}blog`, label: 'Blog' },
   { href: `${base}contatos`, label: 'Contatos' },
 ];
+
+const isActive = (href: string) => {
+  const path = current.replace(/\/$/, '');
+  return path === href.replace(/\/$/, '') || path.startsWith(`${href}/`);
+};
+
+const whatsapp = 'https://wa.me/5511976547272';
 ---
 
-<header class="border-b border-bcje-mist bg-white">
-  <div class="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
-    <a href={base} class="flex items-center gap-3">
-      <img src={`${base}logo-bcje.png`} alt="BCJE" class="h-10 w-10" />
-      <span class="text-xs font-bold uppercase leading-tight tracking-wide text-bcje-ink">
+<header class="border-b border-c-line bg-c-bg">
+  <div class="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 md:px-6">
+    <a href={base} class="flex items-center gap-3" aria-label="BCJE, página inicial">
+      <img src={`${base}logo-bcje.png`} alt="" class="h-10 w-auto" />
+      <span class="text-[11px] font-bold uppercase leading-tight tracking-[0.14em] text-c-text">
         Bertocco Consultoria<br />Jurídica Estratégica
       </span>
     </a>
 
     <nav aria-label="Navegação principal" class="hidden md:block">
-      <ul class="flex gap-8 text-sm font-semibold uppercase tracking-wide text-bcje-graphite">
+      <ul class="flex items-center gap-1 rounded-full border border-c-line p-1 text-sm">
         {
           navItems.map((item) => (
             <li>
-              <a href={item.href} class="transition-colors hover:text-bcje-accent">
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                class:list={[
+                  'block rounded-full px-4 py-2 transition-colors hover:text-c-green-hover',
+                  isActive(item.href) ? 'bg-c-active font-bold text-c-text' : 'text-c-muted',
+                ]}
+              >
                 {item.label}
               </a>
             </li>
@@ -33,39 +52,68 @@ const navItems = [
     </nav>
 
     <a
-      href="https://wa.me/5511976547272"
+      href={whatsapp}
       target="_blank"
       rel="noopener noreferrer"
-      class="hidden items-center rounded-full bg-bcje-accent px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-bcje-accent-dark md:inline-flex"
+      class="hidden h-10 items-center rounded-full bg-c-btn px-5 text-sm font-bold text-white transition-colors hover:bg-c-btn-hover md:inline-flex"
     >
       Fale conosco
     </a>
 
-    <details class="md:hidden">
-      <summary class="cursor-pointer list-none rounded-md border border-bcje-mist px-3 py-2 text-sm font-semibold text-bcje-ink">
+    <details id="menu-mobile" class="md:hidden">
+      <summary
+        class="flex h-10 cursor-pointer list-none items-center rounded-full border border-c-line px-5 text-sm font-bold text-c-text marker:content-none [&::-webkit-details-marker]:hidden"
+      >
         Menu
       </summary>
-      <ul class="absolute inset-x-6 z-10 mt-2 space-y-1 rounded-xl border border-bcje-mist bg-white p-4 text-sm font-semibold uppercase tracking-wide text-bcje-graphite shadow-lg">
-        {
-          navItems.map((item) => (
-            <li>
-              <a href={item.href} class="block py-1 hover:text-bcje-accent">
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-        <li class="pt-2">
-          <a
-            href="https://wa.me/5511976547272"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="block rounded-md bg-bcje-accent px-3 py-2 text-center normal-case text-white"
-          >
-            Fale conosco
-          </a>
-        </li>
-      </ul>
+      <div
+        class="absolute inset-x-5 top-full z-20 mt-2 rounded-[28px] border border-c-line bg-c-panel p-6 shadow-2xl shadow-black/60"
+      >
+        <ul class="divide-y divide-c-line">
+          {
+            navItems.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                  class:list={[
+                    'titulo block py-4 text-3xl transition-colors hover:text-c-green-hover',
+                    isActive(item.href) && '!text-c-green',
+                  ]}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <a
+          href={whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-6 flex h-[54px] items-center justify-center rounded-full bg-c-btn text-base font-bold text-white transition-colors hover:bg-c-btn-hover"
+        >
+          Fale conosco
+        </a>
+      </div>
     </details>
   </div>
 </header>
+
+<script>
+  // Fecha o menu mobile com Esc (devolvendo o foco ao botão) e ao escolher um link.
+  const menu = document.getElementById('menu-mobile') as HTMLDetailsElement | null;
+  if (menu) {
+    menu.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+    menu.querySelectorAll('a').forEach((a) =>
+      a.addEventListener('click', () => {
+        menu.open = false;
+      })
+    );
+  }
+</script>
