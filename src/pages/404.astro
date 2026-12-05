@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaButton from '../components/CtaButton.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout
+  title="Página não encontrada"
+  description="A página que você procura não existe ou mudou de endereço. Volte ao início do site da Bertocco Consultoria Jurídica Estratégica (BCJE)."
+>
+  <section class="mx-auto flex min-h-[60vh] max-w-3xl flex-col items-center justify-center px-5 py-20 text-center md:px-6">
+    <p class="eyebrow">Erro 404</p>
+    <h1 class="titulo titulo-verde mt-6 text-5xl md:text-7xl">Página não <em>encontrada</em></h1>
+    <p class="mt-6 max-w-md text-base leading-relaxed text-c-muted">
+      O endereço que você tentou acessar não existe ou mudou de lugar.
+    </p>
+    <div class="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:gap-6">
+      <CtaButton href={base}>Voltar ao início</CtaButton>
+      <CtaButton href={`${base}contatos`} variant="secondary">Falar com o escritório</CtaButton>
+    </div>
+  </section>
+</BaseLayout>

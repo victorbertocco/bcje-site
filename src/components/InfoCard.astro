@@ -15,20 +15,26 @@ const Tag = href ? 'a' : 'div';
 
 <Tag
   href={href}
-  class="group block overflow-hidden rounded-2xl border border-bcje-mist bg-white transition-colors hover:border-bcje-accent"
+  class="cartao group flex h-full flex-col overflow-hidden transition-colors hover:border-c-green/60"
 >
   {
     image && (
-      <Image src={image} alt="" width={300} height={214} class="h-36 w-full object-cover" />
+      <Image
+        src={image}
+        alt=""
+        width={600}
+        height={430}
+        class="h-44 w-full object-cover [filter:brightness(.7)_contrast(1.08)] transition-[filter] group-hover:[filter:brightness(.85)_contrast(1.08)]"
+      />
     )
   }
-  <div class="p-6">
+  <div class="p-7 md:p-8">
     <slot name="icon" />
-    <h3 class="text-lg font-bold text-bcje-ink">{title}</h3>
-    <p class="mt-2 text-sm leading-relaxed text-bcje-graphite">{description}</p>
+    <h3 class="titulo text-[22px] md:text-2xl">{title}</h3>
+    <p class="mt-4 text-[15px] leading-[1.7] text-c-muted">{description}</p>
     {
       href && (
-        <span class="mt-4 inline-block text-sm font-semibold text-bcje-accent group-hover:underline">
+        <span class="mt-5 inline-block text-sm font-bold text-c-green group-hover:text-c-green-hover">
           Saiba mais
         </span>
       )

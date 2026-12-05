@@ -1,9 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import InfoCard from '../components/InfoCard.astro';
+import IconBadge from '../components/IconBadge.astro';
 import CtaButton from '../components/CtaButton.astro';
 import ContatoWhatsApp from '../components/ContatoWhatsApp.astro';
-import IconBadge from '../components/IconBadge.astro';
+import { Image } from 'astro:assets';
+import foto from '../assets/atuacao/digital.webp';
 
 /*
  * Conteúdo migrado do site WordPress atual (wordpress-export/index.html),
@@ -14,25 +16,25 @@ const base = import.meta.env.BASE_URL;
 
 const motivos = [
   {
-    icon: 'economia' as const,
+    numeral: 'I.',
     title: 'Economia de Tempo e Recurso',
     description:
       'Contratar uma consultoria pode parecer um investimento inicial, mas pode gerar economia a longo prazo, ao evitar disputas e problemas jurídicos evitáveis. Quando necessário, contamos ainda com toda a estrutura e suporte para atuação no contencioso.',
   },
   {
-    icon: 'decisao' as const,
+    numeral: 'II.',
     title: 'Tomada de Decisões Embasadas',
     description:
       'Ter uma equipe jurídica ao seu lado significa que você pode tomar decisões estratégicas. Isso inclui a expansão para novos mercados, negociações complexas e qualquer situação que possa afetar a estrutura legal-administrativa de sua empresa.',
   },
   {
-    icon: 'reputacao' as const,
+    numeral: 'III.',
     title: 'Proteção da Reputação',
     description:
       'Questões mal administradas podem resultar em danos à reputação da sua empresa. Uma assessoria jurídica eficiente pode ajudar a minimizar esses riscos, assegurando que sua empresa siga as melhores práticas éticas e legais.',
   },
   {
-    icon: 'prevencao' as const,
+    numeral: 'IV.',
     title: 'Prevenção de Riscos',
     description:
       'Podemos ajudá-lo a antecipar e evitar potenciais problemas legais. Ao avaliar contratos, acordos comerciais, políticas internas e regulamentos, buscamos identificar cláusulas problemáticas e contribuir para que sua empresa esteja em conformidade com as leis e regulamentações aplicáveis.',
@@ -40,45 +42,56 @@ const motivos = [
 ];
 ---
 
-<BaseLayout title="Início">
-  <section class="mx-auto max-w-4xl px-6 py-20 text-center">
-    <h1 class="text-4xl font-bold text-bcje-ink sm:text-5xl">
-      A BCJE busca conectar você ou sua empresa às soluções jurídicas adequadas ao seu caso
-    </h1>
-    <div class="mt-8 flex flex-wrap justify-center gap-4">
-      <CtaButton href={`${base}sobre`} variant="secondary">Saiba mais</CtaButton>
-      <CtaButton href={`${base}contatos`}>Fale conosco</CtaButton>
+<BaseLayout
+  title="Escritório de advocacia em São Bernardo do Campo"
+  description="Bertocco Consultoria Jurídica Estratégica (BCJE), sociedade de advogados em São Bernardo do Campo/SP. Consultoria e atuação consultiva e contenciosa em direito tributário, empresarial, digital e outras áreas."
+>
+  <section class="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-12 md:grid-cols-[1.05fr_1fr] md:gap-12 md:px-6 md:pb-24 md:pt-16">
+    <div>
+      <p class="eyebrow">Sociedade de Advogados</p>
+      <h1 class="titulo titulo-verde mt-6 text-[40px] md:text-[56px]">
+        Um escritório de advocacia serve para ajudar nas complexidades da vida{' '}
+        <em>e não para ser mais uma.</em>
+      </h1>
+      <p class="mt-6 max-w-md text-base leading-relaxed text-c-muted">
+        A BCJE busca conectar você ou sua empresa às soluções jurídicas adequadas ao seu caso.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+        <CtaButton href={`${base}contatos`}>Fale conosco</CtaButton>
+        <CtaButton href={`${base}sobre`} variant="secondary">Saiba mais</CtaButton>
+      </div>
+    </div>
+    <div class="overflow-hidden rounded-[32px] border border-c-line bg-c-panel md:rounded-[36px]">
+      <Image
+        src={foto}
+        alt="Edifícios vistos de baixo para cima, em preto e branco"
+        width={700}
+        height={500}
+        loading="eager"
+        class="aspect-square w-full object-cover md:aspect-[4/5]"
+      />
     </div>
   </section>
 
-  <section class="mx-auto max-w-3xl px-6 pb-16 text-center">
-    <p class="text-xl leading-relaxed text-bcje-graphite">
-      Um escritório de advocacia serve para ajudar nas complexidades da vida e não para ser mais
-      uma.
-    </p>
+  <section class="mx-auto max-w-6xl px-5 pb-10 md:px-6">
+    <p class="rotulo">Cada detalhe conta</p>
+    <h2 class="titulo mt-3 text-[32px] md:text-5xl">Importância de um <em>bom</em> escritório</h2>
+    <p class="subtitulo mt-5 text-lg md:text-xl">E por que escolher uma consultoria?</p>
   </section>
 
-  <section class="mx-auto max-w-6xl px-6 pb-16 text-center">
-    <p class="text-sm font-semibold uppercase tracking-widest text-bcje-accent">
-      Cada detalhe conta
-    </p>
-    <h2 class="mt-2 text-3xl font-bold text-bcje-ink">Importância de um bom escritório</h2>
-    <p class="mt-6 text-xl font-semibold text-bcje-ink">E por que escolher uma consultoria?</p>
-  </section>
-
-  <section class="mx-auto max-w-6xl px-6 pb-20">
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+  <section class="mx-auto max-w-6xl px-5 pb-20 md:px-6 md:pb-28">
+    <div class="grid gap-4 md:grid-cols-2 md:gap-5">
       {
         motivos.map((motivo) => (
           <InfoCard title={motivo.title} description={motivo.description}>
-            <IconBadge slot="icon" name={motivo.icon} />
+            <IconBadge slot="icon" numeral={motivo.numeral} />
           </InfoCard>
         ))
       }
     </div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-6 pb-20">
+  <section class="mx-auto max-w-6xl px-5 pb-16 md:px-6 md:pb-24">
     <ContatoWhatsApp />
   </section>
 </BaseLayout>

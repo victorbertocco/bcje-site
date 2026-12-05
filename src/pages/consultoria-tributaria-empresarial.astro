@@ -133,20 +133,18 @@ const vantagens = [
   description="Assessoria jurídica empresarial com foco em governança tributária, mitigação de riscos e suporte contínuo para decisões fiscais e estratégicas, conduzida por advogados especialistas em Direito Tributário e Empresarial."
 >
   <section class="mx-auto max-w-3xl px-6 py-16 text-center sm:py-20">
-    <p class="text-sm font-semibold uppercase tracking-widest text-bcje-accent">
-      Bertocco Consultoria Jurídica Estratégica
-    </p>
-    <h1 class="mt-2 text-3xl font-bold text-bcje-ink sm:text-4xl">
+    <p class="eyebrow">Bertocco Consultoria Jurídica Estratégica</p>
+    <h1 class="titulo mt-6 text-4xl md:text-6xl">
       Consultoria Tributária e Jurídica Para Empresas
     </h1>
-    <p class="mt-6 text-lg leading-relaxed text-bcje-graphite">
+    <p class="mt-6 text-lg leading-relaxed text-c-muted">
       Assessoria jurídica empresarial com foco em governança tributária, mitigação de riscos e suporte
       contínuo para decisões fiscais e estratégicas.
     </p>
-    <p class="mt-4 text-lg leading-relaxed text-bcje-graphite">
+    <p class="mt-4 text-lg leading-relaxed text-c-muted">
       Fortalecendo a estrutura tributária da sua empresa com atuação preventiva, consultiva e contínua.
     </p>
-    <ul class="mx-auto mt-6 max-w-xl space-y-2 text-left text-sm text-bcje-graphite">
+    <ul class="mx-auto mt-6 max-w-xl space-y-2 text-left text-sm text-c-muted">
       <li>Mais de <strong>10 anos de atuação</strong> em Direito Tributário e Empresarial.</li>
       <li>Atendimento em todo o Brasil.</li>
     </ul>
@@ -156,27 +154,27 @@ const vantagens = [
   </section>
 
   <section class="mx-auto max-w-3xl px-6 pb-16 text-center">
-    <h2 class="text-2xl font-bold text-bcje-ink sm:text-3xl">
+    <h2 class="titulo text-3xl md:text-4xl">
       Empresas que não possuem acompanhamento tributário estruturado frequentemente enfrentam:
     </h2>
-    <ul class="mx-auto mt-6 max-w-xl space-y-2 text-left text-sm text-bcje-graphite">
+    <ul class="mx-auto mt-6 max-w-xl space-y-2 text-left text-sm text-c-muted">
       {
         desafios.map((item) => (
           <li class="flex gap-2">
-            <span class="text-bcje-accent">·</span>
+            <span class="text-c-green">·</span>
             <span>{item}</span>
           </li>
         ))
       }
     </ul>
-    <p class="mt-6 text-lg leading-relaxed text-bcje-graphite">
+    <p class="mt-6 text-lg leading-relaxed text-c-muted">
       Uma consultoria tributária empresarial atua de forma preventiva e estratégica, organizando o
       cenário fiscal e jurídico da empresa e estruturando decisões seguras.
     </p>
   </section>
 
   <section class="mx-auto max-w-6xl px-6 pb-8 text-center">
-    <p class="text-sm font-semibold uppercase tracking-widest text-bcje-accent">
+    <p class="rotulo">
       O que a Consultoria Empresarial Contempla
     </p>
   </section>
@@ -185,12 +183,12 @@ const vantagens = [
     <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
       {
         servicos.map((servico) => (
-          <div class="rounded-2xl border border-bcje-mist bg-white p-6">
-            <h3 class="text-lg font-bold text-bcje-ink">{servico.title}</h3>
-            <ul class="mt-4 space-y-2 text-sm leading-relaxed text-bcje-graphite">
+          <div class="cartao p-6">
+            <h3 class="titulo text-[22px]">{servico.title}</h3>
+            <ul class="mt-4 space-y-2 text-sm leading-relaxed text-c-muted">
               {servico.items.map((item) => (
                 <li class="flex gap-2">
-                  <span class="text-bcje-accent">·</span>
+                  <span class="text-c-green">·</span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -202,19 +200,19 @@ const vantagens = [
   </section>
 
   <section class="mx-auto max-w-3xl px-6 pb-20">
-    <h2 class="text-center text-2xl font-bold text-bcje-ink sm:text-3xl">
+    <h2 class="titulo text-center text-3xl md:text-4xl">
       Como Funciona a Consultoria Tributária Empresarial
     </h2>
-    <p class="mt-6 text-center text-lg leading-relaxed text-bcje-graphite">
+    <p class="mt-6 text-center text-lg leading-relaxed text-c-muted">
       A consultoria é organizada em etapas claras para atender a necessidade da sua empresa.
     </p>
     <ol class="mt-10 space-y-6">
       {
         etapas.map((etapa) => (
-          <li class="flex gap-4 rounded-2xl border border-bcje-mist bg-white p-6">
+          <li class="flex gap-4 cartao p-6">
             <div>
-              <h3 class="text-base font-bold text-bcje-ink">{etapa.title}</h3>
-              <p class="mt-1 text-sm leading-relaxed text-bcje-graphite">{etapa.description}</p>
+              <h3 class="titulo text-xl">{etapa.title}</h3>
+              <p class="mt-1 text-sm leading-relaxed text-c-muted">{etapa.description}</p>
             </div>
           </li>
         ))
@@ -225,12 +223,12 @@ const vantagens = [
   <section class="mx-auto max-w-6xl px-6 pb-20">
     <div class="grid gap-10 sm:grid-cols-2">
       <div>
-        <h2 class="text-xl font-bold text-bcje-ink">Para quais empresas é indicado</h2>
-        <ul class="mt-4 space-y-2 text-sm text-bcje-graphite">
+        <h2 class="titulo text-2xl">Para quais empresas é indicado</h2>
+        <ul class="mt-4 space-y-2 text-sm text-c-muted">
           {
             indicacoes.map((item) => (
               <li class="flex gap-2">
-                <span class="text-bcje-accent">·</span>
+                <span class="text-c-green">·</span>
                 <span>{item}</span>
               </li>
             ))
@@ -238,12 +236,12 @@ const vantagens = [
         </ul>
       </div>
       <div>
-        <h2 class="text-xl font-bold text-bcje-ink">Diferencial da Atuação</h2>
-        <ul class="mt-4 space-y-2 text-sm text-bcje-graphite">
+        <h2 class="titulo text-2xl">Diferencial da Atuação</h2>
+        <ul class="mt-4 space-y-2 text-sm text-c-muted">
           {
             diferenciais.map((item) => (
               <li class="flex gap-2">
-                <span class="text-bcje-accent">·</span>
+                <span class="text-c-green">·</span>
                 <span>{item}</span>
               </li>
             ))
@@ -254,8 +252,8 @@ const vantagens = [
   </section>
 
   <section class="mx-auto max-w-6xl px-6 pb-8 text-center">
-    <p class="text-sm font-semibold uppercase tracking-widest text-bcje-accent">Vantagens</p>
-    <h2 class="mt-2 text-3xl font-bold text-bcje-ink">
+    <p class="rotulo">Vantagens</p>
+    <h2 class="titulo mt-3 text-3xl md:text-5xl">
       E por que contratar uma consultoria tributária empresarial especializada?
     </h2>
   </section>

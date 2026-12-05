@@ -13,49 +13,49 @@ const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? '';
 <form id="contact-form" class="space-y-5" novalidate>
   <div class="grid gap-5 sm:grid-cols-2">
     <div>
-      <label for="nome" class="block text-sm font-medium text-bcje-ink">Nome</label>
+      <label for="nome" class="block text-sm font-bold text-c-text">Nome</label>
       <input
         type="text"
         id="nome"
         name="nome"
         required
         maxlength="200"
-        class="mt-1 w-full rounded-lg border border-bcje-mist px-4 py-2.5 text-sm text-bcje-ink focus:border-bcje-accent focus:outline-none focus:ring-1 focus:ring-bcje-accent"
+        class="mt-2 w-full rounded-2xl border border-c-line bg-c-bg px-5 py-3 text-base text-c-text placeholder:text-c-label focus:border-c-green focus:outline-none focus:ring-1 focus:ring-c-green"
       />
     </div>
     <div>
-      <label for="email" class="block text-sm font-medium text-bcje-ink">E-mail</label>
+      <label for="email" class="block text-sm font-bold text-c-text">E-mail</label>
       <input
         type="email"
         id="email"
         name="email"
         required
         maxlength="200"
-        class="mt-1 w-full rounded-lg border border-bcje-mist px-4 py-2.5 text-sm text-bcje-ink focus:border-bcje-accent focus:outline-none focus:ring-1 focus:ring-bcje-accent"
+        class="mt-2 w-full rounded-2xl border border-c-line bg-c-bg px-5 py-3 text-base text-c-text placeholder:text-c-label focus:border-c-green focus:outline-none focus:ring-1 focus:ring-c-green"
       />
     </div>
   </div>
 
   <div>
-    <label for="telefone" class="block text-sm font-medium text-bcje-ink">Telefone (opcional)</label>
+    <label for="telefone" class="block text-sm font-bold text-c-text">Telefone (opcional)</label>
     <input
       type="tel"
       id="telefone"
       name="telefone"
       maxlength="50"
-      class="mt-1 w-full rounded-lg border border-bcje-mist px-4 py-2.5 text-sm text-bcje-ink focus:border-bcje-accent focus:outline-none focus:ring-1 focus:ring-bcje-accent"
+      class="mt-2 w-full rounded-2xl border border-c-line bg-c-bg px-5 py-3 text-base text-c-text placeholder:text-c-label focus:border-c-green focus:outline-none focus:ring-1 focus:ring-c-green"
     />
   </div>
 
   <div>
-    <label for="mensagem" class="block text-sm font-medium text-bcje-ink">Mensagem</label>
+    <label for="mensagem" class="block text-sm font-bold text-c-text">Mensagem</label>
     <textarea
       id="mensagem"
       name="mensagem"
       required
       maxlength="5000"
       rows="5"
-      class="mt-1 w-full rounded-lg border border-bcje-mist px-4 py-2.5 text-sm text-bcje-ink focus:border-bcje-accent focus:outline-none focus:ring-1 focus:ring-bcje-accent"
+      class="mt-2 w-full rounded-2xl border border-c-line bg-c-bg px-5 py-3 text-base text-c-text placeholder:text-c-label focus:border-c-green focus:outline-none focus:ring-1 focus:ring-c-green"
     ></textarea>
   </div>
 
@@ -67,7 +67,7 @@ const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? '';
   <div>
     <button
       type="submit"
-      class="inline-flex items-center justify-center rounded-full bg-bcje-accent px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-bcje-accent-dark disabled:cursor-not-allowed disabled:opacity-60"
+      class="inline-flex h-[54px] items-center justify-center rounded-full bg-c-btn px-8 text-base font-bold text-white transition-colors hover:bg-c-btn-hover disabled:cursor-not-allowed disabled:opacity-60"
     >
       Enviar mensagem
     </button>
@@ -86,7 +86,7 @@ const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? '';
 
     if (!endpoint) {
       feedback.textContent = 'Formulário indisponível no momento. Fale com a gente pelo WhatsApp.';
-      feedback.className = 'text-sm text-red-600';
+      feedback.className = 'text-sm text-red-400';
       return;
     }
 
@@ -95,7 +95,7 @@ const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? '';
 
     submitButton.disabled = true;
     feedback.textContent = 'Enviando...';
-    feedback.className = 'text-sm text-bcje-graphite';
+    feedback.className = 'text-sm text-c-muted';
 
     try {
       const response = await fetch(endpoint, {
@@ -111,11 +111,11 @@ const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? '';
 
       form.reset();
       feedback.textContent = 'Mensagem enviada. Em breve entraremos em contato.';
-      feedback.className = 'text-sm text-bcje-accent';
+      feedback.className = 'text-sm text-c-green';
     } catch (error) {
       feedback.textContent =
         error instanceof Error ? error.message : 'Não foi possível enviar sua mensagem.';
-      feedback.className = 'text-sm text-red-600';
+      feedback.className = 'text-sm text-red-400';
     } finally {
       submitButton.disabled = false;
     }

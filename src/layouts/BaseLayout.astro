@@ -21,17 +21,18 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href={`${import.meta.env.BASE_URL}favicon.png`} />
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#0c0d0e" />
     <title>{title} · BCJE</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
-    <Header />
+    <Header current={Astro.url.pathname} />
     <main>
       <slot />
     </main>

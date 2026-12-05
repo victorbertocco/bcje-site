@@ -19,100 +19,128 @@ import assinatura from '../assets/sobre/assinatura.png';
 
 <BaseLayout
   title="Sobre Nós"
-  description="Conheça a história da Bertocco Consultoria Jurídica Estratégica (BCJE) e a trajetória do sócio-fundador Victor Augusto Bertocco, OAB/SP 387.406."
+  description="Conheça a história da Bertocco Consultoria Jurídica Estratégica (BCJE), escritório em São Bernardo do Campo/SP, e a trajetória do sócio-fundador Victor Augusto Bertocco, OAB/SP 387.406."
 >
-  <article class="mx-auto max-w-3xl px-6 py-16 sm:py-20">
-    <p class="text-sm font-semibold uppercase tracking-widest text-bcje-accent">
-      Bertocco Consultoria Jurídica Estratégica
-    </p>
-    <h1 class="mt-2 text-3xl font-bold text-bcje-ink sm:text-4xl">Sobre Nós</h1>
-    <p class="mt-6 text-lg leading-relaxed text-bcje-graphite">
-      Uma consultoria que busca conectar você ou sua empresa às soluções jurídicas adequadas ao
-      seu caso.
-    </p>
+  <section class="border-b border-c-line">
+    <div class="mx-auto flex max-w-6xl flex-col gap-6 px-5 pb-10 pt-12 md:flex-row md:items-end md:justify-between md:gap-12 md:px-6 md:pb-14 md:pt-16">
+      <div>
+        <p class="eyebrow">Bertocco Consultoria Jurídica Estratégica</p>
+        <h1 class="titulo mt-6 text-6xl md:text-8xl">Sobre <em>Nós</em></h1>
+      </div>
+      <p class="subtitulo max-w-sm text-lg leading-snug md:pb-3 md:text-xl">
+        Uma consultoria que busca conectar você ou sua empresa às soluções jurídicas adequadas ao
+        seu caso.
+      </p>
+    </div>
+  </section>
 
-    <div class="mt-12 space-y-10 text-base leading-relaxed text-bcje-graphite">
-      <section>
-        <h2 class="text-xl font-bold text-bcje-ink">Sobre o escritório</h2>
-        <p class="mt-3">
-          A tecnologia vem se desenvolvendo de maneira acelerada, e novas práticas vêm sendo
-          adotadas pelo mercado. Diante disso, surge a necessidade de criar uma forma simples e,
-          ao mesmo tempo, inovadora de prestar consultoria jurídica no mais alto nível.
-        </p>
-        <p class="mt-3">
-          Assim nasce a Bertocco Consultoria Jurídica Estratégica, uma consultoria com proposta de
+  <section class="mx-auto grid max-w-6xl gap-6 px-5 py-14 md:grid-cols-[1fr_2.2fr] md:gap-12 md:px-6 md:py-20">
+    <h2 class="titulo text-3xl md:text-4xl">Sobre o <em>escritório</em></h2>
+    <div class="max-w-2xl space-y-5">
+      <p class="titulo text-[22px] leading-[1.45] md:text-2xl">
+        <span class="float-left mr-3 mt-1 font-serif text-[64px] font-light leading-[0.8] text-c-green md:text-7xl" aria-hidden="true">A</span><span class="sr-only">A</span>tecnologia vem se desenvolvendo de maneira acelerada, e novas práticas vêm sendo
+                  adotadas pelo mercado. Diante disso, surge a necessidade de criar uma forma simples e,
+                  ao mesmo tempo, inovadora de prestar consultoria jurídica no mais alto nível.
+      </p>
+          <p class="texto-corpo text-[15px]">
+            Assim nasce a Bertocco Consultoria Jurídica Estratégica, uma consultoria com proposta de
           full service, que oferece ferramentas e soluções jurídicas para atender a diversas áreas
           do direito, buscando suprir as necessidades legais de nossos clientes.
-        </p>
-        <p class="mt-3">
-          Apesar do nome, a BCJE presta serviço tanto na área consultiva quanto na seara do
+          </p>
+          <p class="texto-corpo text-[15px]">
+            Apesar do nome, a BCJE presta serviço tanto na área consultiva quanto na seara do
           contencioso, atuando desde as peças iniciais de um processo até a fase recursal.
-        </p>
-        <p class="mt-3">
-          Para prestar um serviço de qualidade, acreditamos, antes de mais nada, no
+          </p>
+          <p class="texto-corpo text-[15px]">
+            Para prestar um serviço de qualidade, acreditamos, antes de mais nada, no
           estabelecimento de relacionamentos sólidos e duradouros com nossos clientes, e
           priorizamos a comunicação aberta e a transparência em todo o processo, cientes da
           complexidade do cenário jurídico e da particularidade de cada caso que nos é
           apresentado.
-        </p>
-        <p class="mt-3">
-          Seja você pessoa física ou jurídica, estamos à disposição por meio de nossos serviços,
+          </p>
+          <p class="texto-corpo text-[15px]">
+            Seja você pessoa física ou jurídica, estamos à disposição por meio de nossos serviços,
           dentre os quais se destacam a elaboração e revisão de contratos, a elaboração de
           pareceres jurídicos, o esclarecimento de dúvidas pré-processuais e a análise de
           conformidade regulatória e legislativa.
-        </p>
-      </section>
+          </p>
+    </div>
+  </section>
 
-      <section>
-        <div class="flex flex-col gap-6 sm:flex-row sm:items-center">
-          <Image
-            src={retrato}
-            alt="Victor Augusto Bertocco, sócio-fundador da BCJE"
-            width={200}
-            height={200}
-            class="h-40 w-40 shrink-0 rounded-2xl object-cover sm:h-48 sm:w-48"
-          />
-          <div>
-            <h2 class="text-xl font-bold text-bcje-ink">Sócio-fundador</h2>
-            <p class="mt-1 text-sm font-semibold text-bcje-steel">
-              Victor Augusto Bertocco — OAB/SP 387.406
-            </p>
+  <section class="mx-auto max-w-6xl px-5 md:px-6">
+    <div class="cartao grid overflow-hidden !rounded-[32px] md:grid-cols-[minmax(0,26rem)_1fr] md:!rounded-[36px]">
+      <Image
+        src={retrato}
+        alt="Victor Augusto Bertocco, sócio-fundador da BCJE"
+        width={768}
+        height={1152}
+        loading="eager"
+        class="h-auto w-full"
+      />
+      <div class="p-7 md:p-12">
+        <p class="rotulo">Sócio-fundador</p>
+        <h2 class="titulo mt-4 text-4xl md:text-5xl">Victor Augusto <em>Bertocco</em></h2>
+        <p class="mt-4 text-sm font-bold tracking-[0.14em] text-c-label">OAB/SP 387.406</p>
+        <Image src={assinatura} alt="Assinatura de Victor Bertocco" width={200} height={114} class="mt-4 h-24 w-auto -ml-3 invert" />
+        <dl class="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+          <div class="border-t border-c-line pt-3">
+            <dt class="text-[11px] font-bold uppercase tracking-[0.14em] text-c-label">Origem</dt>
+            <dd class="mt-1 text-sm text-c-text">Nascido e criado no ABC Paulista</dd>
           </div>
-        </div>
-        <p class="mt-6">
-          Nascido e criado no ABC Paulista, formou-se na Faculdade de Direito de São Bernardo do
+          <div class="border-t border-c-line pt-3">
+            <dt class="text-[11px] font-bold uppercase tracking-[0.14em] text-c-label">Graduação</dt>
+            <dd class="mt-1 text-sm text-c-text">Faculdade de Direito de São Bernardo do Campo, turma de 2015</dd>
+          </div>
+          <div class="border-t border-c-line pt-3">
+            <dt class="text-[11px] font-bold uppercase tracking-[0.14em] text-c-label">Especializações</dt>
+            <dd class="mt-1 text-sm text-c-text">Direito Tributário (2018)<br />Direito Digital e Proteção de Dados</dd>
+          </div>
+          <div class="border-t border-c-line pt-3">
+            <dt class="text-[11px] font-bold uppercase tracking-[0.14em] text-c-label">Exterior</dt>
+            <dd class="mt-1 text-sm text-c-text">Inglaterra e Irlanda</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto grid max-w-6xl gap-8 px-5 py-14 md:grid-cols-[1fr_2.2fr] md:gap-12 md:px-6 md:py-24">
+    <p class="subtitulo text-2xl leading-snug !text-c-green md:text-[28px]">
+      Mais completo e empático, atento às nuances e peculiaridades de cada segmento.
+    </p>
+    <div class="max-w-2xl space-y-5">
+          <p class="texto-corpo text-[15px]">
+            Nascido e criado no ABC Paulista, formou-se na Faculdade de Direito de São Bernardo do
           Campo na turma de 2015. Em 2018, retornou a essa instituição, pela qual guarda grande
           admiração, para concluir sua especialização em Direito Tributário.
-        </p>
-        <p class="mt-3">
-          Ao longo dos anos, acumulou cursos e certificações e, mais recentemente, tornou-se
+          </p>
+          <p class="texto-corpo text-[15px]">
+            Ao longo dos anos, acumulou cursos e certificações e, mais recentemente, tornou-se
           especialista em Direito Digital e Proteção de Dados pela Escola Brasileira de Direito,
           unindo duas áreas de interesse: Direito e Tecnologia.
-        </p>
-        <p class="mt-3">
-          Durante a graduação, estagiou em diversos órgãos públicos e teve contato mais próximo
+          </p>
+          <p class="texto-corpo text-[15px]">
+            Durante a graduação, estagiou em diversos órgãos públicos e teve contato mais próximo
           com a prática jurídica, o que o levou a perceber, ainda cedo, maior afinidade com a
           atuação no setor privado.
-        </p>
-        <p class="mt-3">
-          Antes de se aventurar em outros setores do Direito, decidiu morar um tempo no exterior,
+          </p>
+          <p class="texto-corpo text-[15px]">
+            Antes de se aventurar em outros setores do Direito, decidiu morar um tempo no exterior,
           passando por países como Inglaterra e Irlanda, sempre com o objetivo de aprimorar o
           inglês jurídico e ampliar sua experiência acadêmica e profissional.
-        </p>
-        <p class="mt-3">
-          De volta ao Brasil, dedicou-se ao setor privado, vivenciou a rotina de grandes
+          </p>
+          <p class="texto-corpo text-[15px]">
+            De volta ao Brasil, dedicou-se ao setor privado, vivenciou a rotina de grandes
           escritórios e pôde se familiarizar com as complexidades próprias do nosso Judiciário.
           Foi a partir dessa experiência que teve a certeza de estar no caminho certo.
-        </p>
-        <p class="mt-3">
-          Nos últimos anos, atuou no mundo corporativo, o que lhe permitiu compreender melhor o
+          </p>
+          <p class="texto-corpo text-[15px]">
+            Nos últimos anos, atuou no mundo corporativo, o que lhe permitiu compreender melhor o
           outro lado da relação entre empresa e assessoria jurídica, e as dificuldades enfrentadas
           pelas empresas no dia a dia. Essa experiência contribuiu para a formação do profissional
           que é hoje: mais completo e empático, atento às nuances e peculiaridades de cada
           segmento.
-        </p>
-        <Image src={assinatura} alt="" width={200} height={114} class="mt-6 h-14 w-auto" />
-      </section>
+          </p>
     </div>
-  </article>
+  </section>
 </BaseLayout>
