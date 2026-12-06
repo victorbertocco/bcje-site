@@ -6,10 +6,16 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
+  /** Página de apoio fora da busca (ex.: /bio). */
+  noindex?: boolean;
+  /** Sem cabeçalho e rodapé do site. */
+  bare?: boolean;
 }
 
 const {
   title,
+  noindex = false,
+  bare = false,
   description = 'Bertocco Consultoria Jurídica Estratégica. Assessoria em direito tributário, empresarial, contratos, societário, digital e imobiliário.',
 } = Astro.props;
 ---
@@ -21,6 +27,7 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href={`${import.meta.env.BASE_URL}favicon.png`} />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#0c0d0e" />
     <title>{title} · BCJE</title>
 
@@ -32,10 +39,10 @@ const {
     />
   </head>
   <body>
-    <Header current={Astro.url.pathname} />
+    {!bare && <Header current={Astro.url.pathname} />}
     <main>
       <slot />
     </main>
-    <Footer />
+    {!bare && <Footer />}
   </body>
 </html>
