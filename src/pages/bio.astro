@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CreditoFelipeRamos from '../components/CreditoFelipeRamos.astro';
+
+/*
+ * Link da bio (Instagram e outras redes). Substitui o Linktree
+ * https://linktr.ee/bcje; o Linktree segue ativo, nada é redirecionado.
+ * Fora da busca (noindex), sem entrada no menu e sem cabeçalho/rodapé do site.
+ * O site não usa @astrojs/sitemap, então não há sitemap a ajustar.
+ *
+ * Layout "Lista" do template de bio (feraio/templates-sites), adaptado ao
+ * Astro e à proposta C. O primeiro item é o botão principal: para trocar a
+ * ordem, basta mudar a posição na lista `links` e mover `principal: true`.
+ *
+ * Nome, registro e endereço vêm do rodapé do site. O resumo repete o texto
+ * da Home.
+ */
+const base = import.meta.env.BASE_URL;
+
+type Icone = 'site' | 'blog' | 'whatsapp' | 'ebook' | 'instagram' | 'facebook';
+
+const links: {
+  icone: Icone;
+  nome: string;
+  detalhe: string;
+  href: string;
+  externo: boolean;
+  principal?: boolean;
+}[] = [
+  {
+    icone: 'site',
+    nome: 'Conheça o escritório e nossa atuação',
+    detalhe: 'bcje.com.br',
+    href: base,
+    externo: false,
+    principal: true,
+  },
+  {
+    icone: 'blog',
+    nome: 'Acesse nosso blog',
+    detalhe: 'Novidades jurídicas',
+    href: `${base}blog/`,
+    externo: false,
+  },
+  {
+    icone: 'whatsapp',
+    nome: 'Entre em contato pelo WhatsApp',
+    detalhe: '(11) 97654-7272',
+    href: 'https://wa.me/5511976547272',
+    externo: true,
+  },
+  {
+    icone: 'ebook',
+    nome: 'Vamos Conversar sobre Execuções Fiscais?',
+    detalhe: 'eBook disponibilizado',
+    href: 'https://hotmart.com/pt-br/marketplace/produtos/vamos-conversar-sobre-execucoes-fiscais/J99735015G',
+    externo: true,
+  },
+  {
+    icone: 'instagram',
+    nome: 'Instagram',
+    detalhe: '@bertoccoconsultoria',
+    href: 'https://instagram.com/bertoccoconsultoria',
+    externo: true,
+  },
+  {
+    icone: 'facebook',
+    nome: 'Facebook',
+    detalhe: 'bertoccoconsultoria',
+    href: 'https://facebook.com/bertoccoconsultoria',
+    externo: true,
+  },
+];
+
+const icones: Record<Icone, string[]> = {
+  site: ['M3 11.5 12 4l9 7.5', 'M5.5 10v9.5h13V10', 'M10 19.5v-5h4v5'],
+  blog: ['M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z', 'M14 3v5h5', 'M9 13h6', 'M9 17h6'],
+  whatsapp: [
+    'M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z',
+  ],
+  ebook: ['M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z', 'M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z'],
+  instagram: ['M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4z', 'M16 11.4a4 4 0 1 1-7.9 1.2 4 4 0 0 1 7.9-1.2z', 'M17.5 6.5h.01'],
+  facebook: ['M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z'],
+};
+---
+
+<BaseLayout
+  title="Links"
+  description="Links da Bertocco Consultoria Jurídica Estratégica (BCJE): site, blog, WhatsApp e redes sociais."
+  noindex
+  bare
+>
+  <div class="mx-auto flex min-h-screen max-w-5xl flex-col px-5 pt-10 md:px-6 md:pt-16">
+    <div class="grid flex-1 content-start gap-10 md:grid-cols-[1fr_1.25fr] md:gap-16">
+      <header class="md:sticky md:top-16 md:self-start">
+        <div class="flex items-center gap-5 md:block">
+          <span
+            class="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-full border border-c-line bg-c-panel"
+          >
+            <img src={`${base}logo-bcje.png`} alt="BCJE" width="40" height="48" class="h-10 w-auto" />
+          </span>
+          <h1 class="titulo text-3xl md:mt-8 md:text-5xl">Bertocco Consultoria Jurídica Estratégica</h1>
+        </div>
+        <p class="mt-5 text-xs font-bold uppercase tracking-[0.14em] text-c-label">
+          Sociedade de Advogados · <span class="whitespace-nowrap">OAB/SP 50.243</span>
+        </p>
+        <p class="subtitulo mt-4 max-w-sm text-lg leading-snug">
+          A BCJE busca conectar você ou sua empresa às soluções jurídicas adequadas ao seu caso.
+        </p>
+      </header>
+
+      <nav aria-label="Links">
+        <ul class="space-y-3">
+          {
+            links.map((l) => (
+              <li>
+                <a
+                  href={l.href}
+                  target={l.externo ? '_blank' : undefined}
+                  rel={l.externo ? 'noopener' : undefined}
+                  class:list={[
+                    'group flex items-center gap-4 rounded-full border px-5 py-4 transition-colors',
+                    l.principal
+                      ? 'border-c-btn bg-c-btn text-white hover:border-c-btn-hover hover:bg-c-btn-hover'
+                      : 'border-c-line bg-c-panel text-c-text hover:border-c-green/60',
+                  ]}
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class:list={['h-6 w-6 shrink-0', !l.principal && 'text-c-green']}
+                    aria-hidden="true"
+                  >
+                    {icones[l.icone].map((d) => <path d={d} />)}
+                  </svg>
+                  <span class="min-w-0 flex-1">
+                    <span class="block text-balance text-base font-bold leading-snug">{l.nome}</span>
+                    <span
+                      class:list={['block text-sm', l.principal ? 'text-white/80' : 'text-c-muted']}
+                    >
+                      {l.detalhe}
+                    </span>
+                  </span>
+                  <svg
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    class="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8h10M9 4l4 4-4 4" />
+                  </svg>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+
+    <p class="mt-12 pb-8 text-center text-xs leading-relaxed text-c-muted">
+      Av. Doutor Rudge Ramos, 1174, D18, Rudge Ramos, São Bernardo do Campo/SP
+    </p>
+  </div>
+  <CreditoFelipeRamos />
+</BaseLayout>
